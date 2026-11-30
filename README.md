@@ -1,0 +1,46 @@
+# ovos-home-plugin-demo
+
+A demo house for [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): a whole house that isn't there – lights, heat, blinds, an air purifier, sensors, buttons and scenes – so the home contract can be tried, tested and shown without any hardware.
+
+Made for [Emkay](https://emkay.ai) – for its tests, the control panel and Emkay Dev – but it works in any OpenVoiceOS with the home plugin.
+
+## The house
+
+| Room | Devices |
+|---|---|
+| Living room | Ceiling lamp (white), Floor lamp (dimmable), Light strip (colour), Blind, Radiator, Air purifier, Air sensor, Remote |
+| Kitchen | Ceiling lamp, Spots, Coffee machine (with power meter) |
+| Bedroom | Bedside lamp |
+| Bathroom | Water sensor |
+| Hallway | Front door, Motion sensor |
+
+Scenes: **Good night** (all lights off) and **Movie** (dim colour light, blind down).
+
+Two lamps share the name "Ceiling lamp" on purpose: ask for "the ceiling lamp" and the house asks which one – unless the OVOS device you speak to stands in one of the rooms.
+
+It behaves like a real brand: what you set is kept and reported back on the bus, the scenes change the lights, and with `events` it makes things happen by itself – a door opens, someone walks by, a button is pressed.
+
+## Settings
+
+```json
+"PHAL": {
+  "ovos-PHAL-plugin-home": {
+    "brands": {
+      "demo": {
+        "enabled": true,
+        "language": "en",
+        "events": 0
+      }
+    }
+  }
+}
+```
+
+- `language` – the house's names: `en` or `da`.
+- `events` – seconds between made-up events; `0` for none.
+
+In Python (tests), `DemoBrand.simulate("leak.detected", "leak")` makes an event happen with the state change that goes with it.
+
+## License
+
+Apache-2.0
