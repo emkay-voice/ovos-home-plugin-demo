@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-demo
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-home-plugin-demo/main/icon.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-demo
 
 A demo house for [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): a whole house that isn't there – lights, heat, blinds, an air purifier, sensors, buttons and scenes – so the home contract can be tried, tested and shown without any hardware.
 

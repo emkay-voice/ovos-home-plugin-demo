@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-home-plugin-demo"
-version = "0.1.0"
+version = "0.1.1"
 description = "A demo house for ovos-PHAL-plugin-home: lights, heat, blinds, sensors, buttons and scenes that aren't there - for tests, the control panel, Emkay Dev and skill makers"
 readme = "README.md"
 license = {text = "Apache-2.0"}
