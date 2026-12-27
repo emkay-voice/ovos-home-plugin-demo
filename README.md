@@ -1,6 +1,6 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-home-plugin-demo/main/icon.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> ovos-home-plugin-demo
 
-A demo house for [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): a whole house that isn't there – lights, heat, blinds, an air purifier, sensors, buttons and scenes – so the home contract can be tried, tested and shown without any hardware.
+A demo house for [ovos-PHAL-plugin-home](https://github.com/emkay-voice/ovos-PHAL-plugin-home): a whole house that isn't there – lights, heat, blinds, an air purifier, sensors, a plant, a car, the weather, buttons and scenes – so the home contract can be tried, tested and shown without any hardware.
 
 Made for [Emkay](https://emkay.ai) – for its tests, the control panel and Emkay Dev – but it works in any OpenVoiceOS with the home plugin.
 
@@ -8,11 +8,12 @@ Made for [Emkay](https://emkay.ai) – for its tests, the control panel and Emka
 
 | Room | Devices |
 |---|---|
-| Living room | Ceiling lamp (white), Floor lamp (dimmable), Light strip (colour), Blind, Radiator, Air purifier, Air sensor, Remote |
+| Living room | Ceiling lamp (white), Floor lamp (dimmable), Light strip (colour), Blind, Radiator, Air purifier, Air sensor, Monstera (thirsty), Remote |
 | Kitchen | Ceiling lamp, Spots, Coffee machine (with power meter) |
 | Bedroom | Bedside lamp |
 | Bathroom | Water sensor |
 | Hallway | Front door, Motion sensor |
+| Outside, in no room | Car (charging), Weather, Electricity price |
 
 Scenes: **Good night** (all lights off) and **Movie** (dim colour light, blind down).
 

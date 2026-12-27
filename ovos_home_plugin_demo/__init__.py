@@ -1,7 +1,7 @@
 """ovos-home-plugin-demo: a demo house for ovos-PHAL-plugin-home.
 
 A whole house that isn't there – lights, heat, blinds, an air purifier,
-sensors, buttons and scenes – so the home contract can be tried, tested and
+sensors, a plant, a car, the weather, buttons and scenes – so the home contract can be tried, tested and
 shown without any hardware: by the manager's tests, in the control panel, in
 Emkay Dev, and by anyone writing a skill for the home.
 
@@ -45,6 +45,7 @@ NAMES = {
         "bedside": "Bedside lamp", "blind": "Blind", "radiator": "Radiator",
         "purifier": "Air purifier", "air": "Air sensor", "door": "Front door",
         "motion": "Motion sensor", "leak": "Water sensor", "remote": "Remote",
+        "plant": "Monstera", "car": "Car", "weather": "Weather", "price": "Electricity price",
         "night": "Good night", "movie": "Movie",
     },
     "da": {
@@ -55,6 +56,7 @@ NAMES = {
         "bedside": "Sengelampe", "blind": "Rullegardin", "radiator": "Radiator",
         "purifier": "Luftrenser", "air": "Luftmåler", "door": "Hoveddør",
         "motion": "Bevægelsessensor", "leak": "Vandsensor", "remote": "Fjernbetjening",
+        "plant": "Monstera", "car": "Bil", "weather": "Vejret", "price": "Elpris",
         "night": "Godnat", "movie": "Film",
     },
 }
@@ -99,6 +101,14 @@ def the_house(n: dict) -> BrandHome:
         D("motion", n["motion"], "sensor", {"motion": {}, "illuminance": {}, "battery": {}},
           {"motion": False, "illuminance": 40, "battery": 60}, "hall"),
         D("remote", n["remote"], "button", {"button": {}, "battery": {}}, {"battery": 55}, "living"),
+        D("plant", n["plant"], "plant", {"soil_moisture": {}, "thirsty": {}, "battery": {}},
+          {"soil_moisture": 12, "thirsty": True, "battery": 85}, "living"),
+        # outside, so in no room
+        D("car", n["car"], "sensor", {"battery": {}, "charging": {}, "plugged": {}, "range": {}},
+          {"battery": 64, "charging": True, "plugged": True, "range": 210}),
+        D("weather", n["weather"], "weather", {"condition": {}, "temperature": {}, "humidity": {}},
+          {"condition": "partly_cloudy", "temperature": 7.5, "humidity": 81}),
+        D("price", n["price"], "sensor", {"price": {"currency": "DKK"}}, {"price": 1.85}),
     ]
     scenes = [Scene("night", n["night"]), Scene("movie", n["movie"], "living")]
     return BrandHome(rooms, devices, scenes)
