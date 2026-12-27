@@ -22,22 +22,36 @@ It behaves like a real brand: what you set is kept and reported back on the bus,
 
 ## Settings
 
+Nothing has to be set. The demo house has no page of its own; its settings are in a file, below.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-home` → `brands` → `demo`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `language` | `"en"` | The house's names: `"en"` or `"da"` |
+| `events` | `0` | Seconds between made-up events; `0` for none |
+| `enabled` | `true` | The brand itself. `false` turns it off |
+
+For example, a Danish house where something happens every minute:
+
 ```json
-"PHAL": {
-  "ovos-PHAL-plugin-home": {
-    "brands": {
-      "demo": {
-        "enabled": true,
-        "language": "en",
-        "events": 0
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-home": {
+      "brands": {
+        "demo": {
+          "language": "da",
+          "events": 60
+        }
       }
     }
   }
 }
 ```
 
-- `language` – the house's names: `en` or `da`.
-- `events` – seconds between made-up events; `0` for none.
+If `mycroft.conf` already has a `PHAL` part, put this inside it. Restart OpenVoiceOS afterwards.
 
 In Python (tests), `DemoBrand.simulate("leak.detected", "leak")` makes an event happen with the state change that goes with it.
 
