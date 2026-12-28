@@ -19,6 +19,8 @@ Scenes: **Good night** (all lights off) and **Movie** (dim colour light, blind d
 
 Two lamps share the name "Ceiling lamp" on purpose: ask for "the ceiling lamp" and the house asks which one – unless the OVOS device you speak to stands in one of the rooms.
 
+**Speakers and a television**, where [ovos-PHAL-plugin-media-output](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output) is installed: a television in the living room, a radio in the kitchen and a speaker in the bedroom. They only say they play – no sound and no picture – but can be paused, stopped and turned up and down.
+
 It behaves like a real brand: what you set is kept and reported back on the bus, the scenes change the lights, and with `events` it makes things happen by itself – a door opens, someone walks by, a button is pressed.
 
 ## Settings
@@ -34,6 +36,8 @@ The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHA
 | `language` | `"en"` | The house's names: `"en"` or `"da"` |
 | `events` | `0` | Seconds between made-up events; `0` for none |
 | `enabled` | `true` | The brand itself. `false` turns it off |
+
+The speakers' names follow `language` under `PHAL` → `ovos-PHAL-plugin-media-output` → `plugins` → `demo`.
 
 For example, a Danish house where something happens every minute:
 
